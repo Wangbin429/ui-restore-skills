@@ -13,7 +13,7 @@ function localOnlyItems(){return S.items.filter(x=>!x.cloud&&!x.demo)}
 function legacyCloudItems(){return S.items.filter(x=>x.cloud&&x.storageProvider!=='oss')}
 
 async function cloudLibrary(){
-  const res=await fetch(WOBBIN_ADMIN_URL+'?action=library',{cache:'no-store'});
+  const res=await fetch(WOBBIN_SUPABASE_URL+'/functions/v1/wobbin-library',{cache:'no-store'});
   let data={};try{data=await res.json()}catch{}
   if(!res.ok)throw new Error(data.error||'云端读取失败');
   return data;
